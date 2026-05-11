@@ -37,4 +37,16 @@ export class UsersService {
       throw new NotFoundException(`Usuário com id ${id} não encontrado`);
     }
   }
+
+  deleteUser(id: number) {
+    const index = this.users.findIndex(user => user.id === id);
+    if (index !== -1) {
+      this.users.splice(index, 1);
+      return { 
+        message: `Usuário com id ${id} excluído com sucesso` 
+      };
+    } else {
+      throw new NotFoundException(`Usuário com id ${id} não encontrado`);
+    }
+  }
 }

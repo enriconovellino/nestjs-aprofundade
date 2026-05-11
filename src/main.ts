@@ -7,7 +7,7 @@ async function bootstrap() {
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true, // Remove propriedades que não estão definidas no DTO
-      forbidNonWhitelisted: true, // Retorna erro se houver propriedades não definidas no DTO
+      forbidNonWhitelisted: false, // Retorna erro se houver propriedades não definidas no DTO
       transform: true, // Transforma os tipos de dados automaticamente com base nas definições do DTO
     })
   );

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Query, Param, ParseIntPipe, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Controller, Get, Post, Body, Query, Param, ParseIntPipe, UseGuards, UseInterceptors, Delete } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { AuthGuard } from '../auth/auth.guard'; 
@@ -8,20 +8,11 @@ import { LoggingInterceptor } from '../common/interceptors/logging.interceptor';
 @UseInterceptors(LoggingInterceptor) 
 // Aplica o interceptor a todos os métodos do controlador no intuito de logar as requisições e respostas, 
 // facilitando o monitoramento e depuração da aplicação.
-@UseInterceptors(LoggingInterceptor) 
 export class UsersController {
   // Contrutor que injeta o serviço de usuários para ser utilizado nos métodos do controlador
   // É ele que permite acessar as funcionalidades de criação, busca e listagem de usuários definidas no serviço
   // O uso do "private readonly" garante que a instância do serviço seja imutável e acessível apenas dentro da classe
-
   constructor(private readonly usersService: UsersService) {}
-
-  @Get()
-  findAll() {
-    // Método que retorna a lista de todos os usuários cadastrados, 
-    // utilizando o serviço de usuários para buscar os dados
-    return this.usersService.findAll();
-  }
 
   @Post()
   createUser(@Body() createUserDto: CreateUserDto) {
@@ -29,6 +20,21 @@ export class UsersController {
     // utilizando o DTO de criação de usuário para validar e estruturar os dados,
     // e então chama o serviço de usuários para criar um novo usuário com as informações fornecidas
     return this.usersService.createUser(createUserDto);
+  }
+
+  @Delete(':id')
+  deleteUser(@Param('id', ParseIntPipe) id: number) {
+    // Método que recebe um ID de usuário como parâmetro na URL, utilizando o ParseIntPipe para garantir que o ID seja um número inteiro,
+    // e então chama o serviço de usuários para excluir o usuário com esse ID,
+    // retornando uma mensagem indicando que o usuário foi excluído ou lançando uma exceção caso não exista um usuário com o ID fornecido
+    return this.usersService.deleteUser(id);
+  }
+
+  @Get()
+  findAll() {
+    // Método que retorna a lista de todos os usuários cadastrados, 
+    // utilizando o serviço de usuários para buscar os dados
+    return this.usersService.findAll();
   }
 
   @Get('name/:name')
